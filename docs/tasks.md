@@ -81,17 +81,20 @@ This is a pragmatic, step-by-step checklist to implement a Tetris-like game usin
 15. Error handling and edge cases
    - [x] Prevent input during game over; confirm restart resets state fully (Added game status checks to all GameEngine action methods, GameReducer blocks actions during game over, restart properly resets state, 2025-09-16)
    - [x] Handle impossible spawns with immediate game over (Already implemented in GameReducer SpawnNextPiece action, RulesEngine.spawnPiece returns null for blocked spawns, 2025-09-16)
-   - [ ] Ensure rotation kicks don’t cause out-of-bounds indexing
+   - [x] Ensure rotation kicks don’t cause out-of-bounds indexing (Done: 2026-06-07)
 
 16. Testing (unit + integration)
-   - [ ] Unit tests for: collision, rotation (SRS), line clears, gravity/lock delay, hold/queue rules, scoring
-   - [ ] Property-based tests (e.g., piece moves never overlap/escape bounds)
-   - [ ] Deterministic tests using seeded randomizer for 7-bag
+   - [x] Unit tests for: collision, rotation (SRS), line clears, gravity/lock delay, hold/queue rules, scoring (Done: 2026-06-07)
+   - [x] Property-based tests (e.g., piece moves never overlap/escape bounds) (Done: 2026-06-07)
+   - [x] Deterministic tests using seeded randomizer for 7-bag (Done: 2026-06-07)
    - [ ] Simple UI tests for key bindings and pause/resume
 
 17. Documentation
    - [ ] Update README with run instructions, controls, settings, and screenshots/GIF
    - [ ] Document architecture (core vs UI) and contribution guide
+
+18. Infrastructure and maintenance
+   - [x] Update Gradle version to be compatible with Java 25 (Done: 2026-06-07)
 
 
 Notes

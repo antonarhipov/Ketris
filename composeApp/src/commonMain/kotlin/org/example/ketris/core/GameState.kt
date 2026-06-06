@@ -228,7 +228,7 @@ data class GameState(
      */
     fun getGravityDelay(): Long {
         // Simple gravity curve: faster at higher levels
-        val levelMultiplier = maxOf(1, 21 - level) // Level 1 = 20x, Level 20 = 1x
+        val levelMultiplier = maxOf(1, level)
         return Constants.BASE_GRAVITY_DELAY / levelMultiplier
     }
     
@@ -292,7 +292,7 @@ data class Configuration(
      * Calculate gravity delay for a specific level.
      */
     fun getGravityDelay(level: Int): Long {
-        val levelMultiplier = maxOf(1, 21 - level)
+        val levelMultiplier = maxOf(1, level)
         return baseGravityDelay / levelMultiplier
     }
     

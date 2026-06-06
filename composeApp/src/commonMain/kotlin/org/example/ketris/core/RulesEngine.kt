@@ -15,16 +15,14 @@ object RulesEngine {
         return positions.all { pos ->
             // Check bounds
             if (pos.x < 0 || pos.x >= grid.width || pos.y >= grid.height) {
-                return false
+                false
+            } else if (pos.y < 0) {
+                // Allow pieces to be above the visible area (in hidden rows)
+                true
+            } else {
+                // Check if cell is empty
+                grid.isEmpty(pos.x, pos.y)
             }
-            
-            // Allow pieces to be above the visible area (in hidden rows)
-            if (pos.y < 0) {
-                return true
-            }
-            
-            // Check if cell is empty
-            grid.isEmpty(pos.x, pos.y)
         }
     }
     
